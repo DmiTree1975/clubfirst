@@ -1389,7 +1389,10 @@
               return;
             }
 
-            vec4 baseCol = uBaseColor * mix(vec4(1.0), texSample, uUseMap);
+            // Цветовые текстуры glTF хранятся в sRGB, факторы материала — в линейном пространстве.
+            vec3 srgb = texSample.rgb;
+            vec3 linearTex = mix(srgb / 12.92, pow((srgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), srgb));
+            vec4 baseCol = uBaseColor * mix(vec4(1.0), vec4(linearTex, texSample.a), uUseMap);
             vec3 albedo = baseCol.rgb;
             float metallic = clamp(uMetallic, 0.0, 1.0);
             float rough = clamp(uRoughness, 0.06, 0.98);
