@@ -1350,6 +1350,7 @@
           uniform vec3 uEmissive;
           uniform sampler2D uBaseMap;
           uniform float uUseMap;
+          uniform vec2 uTextureWrap;
           uniform float uIsShadow;
 
           // Студийное окружение (софтбоксы и бордовый рефлекс)
@@ -1374,8 +1375,15 @@
             return env;
           }
 
+          float wrapTextureCoord(float value, float mode) {
+            if (mode < 0.5) return clamp(value, 0.0, 1.0);
+            if (mode < 1.5) return fract(value);
+            return 1.0 - abs(mod(value, 2.0) - 1.0);
+          }
+
           void main() {
-            vec4 texSample = texture2D(uBaseMap, vUv);
+            vec2 uv = vec2(wrapTextureCoord(vUv.x, uTextureWrap.x), wrapTextureCoord(vUv.y, uTextureWrap.y));
+            vec4 texSample = texture2D(uBaseMap, uv);
             if (uIsShadow > 0.5) {
               gl_FragColor = vec4(0.0, 0.0, 0.0, texSample.a * 0.82);
               return;
@@ -1452,6 +1460,7 @@
           uEmissive: gl.getUniformLocation(prog, 'uEmissive'),
           uBaseMap: gl.getUniformLocation(prog, 'uBaseMap'),
           uUseMap: gl.getUniformLocation(prog, 'uUseMap'),
+          uTextureWrap: gl.getUniformLocation(prog, 'uTextureWrap'),
           uIsShadow: gl.getUniformLocation(prog, 'uIsShadow')
         };
 
@@ -1480,7 +1489,17 @@
         const gl = this.gl;
         const tex = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+        // Устройства могут не поддерживать исходное разрешение текстуры из GLB.
+        const limit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+        let image = canvas;
+        if (canvas.width > limit || canvas.height > limit) {
+          const factor = Math.min(limit / canvas.width, limit / canvas.height);
+          image = document.createElement('canvas');
+          image.width = Math.max(1, Math.floor(canvas.width * factor));
+          image.height = Math.max(1, Math.floor(canvas.height * factor));
+          image.getContext('2d').drawImage(canvas, 0, 0, image.width, image.height);
+        }
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -1559,6 +1578,7 @@
           roughness: spec.roughness !== undefined ? spec.roughness : 0.35,
           emissive: spec.emissive || [0, 0, 0],
           texture: spec.texture || null,
+          textureWrap: spec.textureWrap || [0, 0],
           isShadow: Boolean(spec.isShadow)
         };
       }
@@ -1688,6 +1708,7 @@
           gl.uniform1f(this.locs.uUseMap, 0.0);
         }
         gl.uniform1i(this.locs.uBaseMap, 0);
+        gl.uniform2fv(this.locs.uTextureWrap, m.textureWrap);
 
         gl.bindBuffer(gl.ARRAY_BUFFER, m.posBuf);
         gl.enableVertexAttribArray(this.locs.aPosition);
@@ -2191,11 +2212,12 @@
               if (wz < minZ) minZ = wz; if (wz > maxZ) maxZ = wz;
             }
 
-            let baseColor = [0.8, 0.8, 0.82, 1.0];
+            let baseColor = [1, 1, 1, 1];
             let metallic = 0.5;
             let roughness = 0.35;
             let emissive = [0, 0, 0];
             let glTex = null;
+            let textureWrap = [0, 0];
 
             if (prim.material !== undefined && gltf.materials) {
               const mat = gltf.materials[prim.material];
@@ -2209,6 +2231,9 @@
                   const texDef = gltf.textures[pbr.baseColorTexture.index];
                   if (texDef && decodedTextures[texDef.source]) {
                     glTex = renderer.createCanvasTexture(decodedTextures[texDef.source]);
+                    const sampler = (gltf.samplers && gltf.samplers[texDef.sampler]) || {};
+                    const wrapMode = (value) => value === 33071 ? 0 : value === 33648 ? 2 : 1;
+                    textureWrap = [wrapMode(sampler.wrapS), wrapMode(sampler.wrapT)];
                   }
                 }
               }
@@ -2224,7 +2249,8 @@
               metallic,
               roughness,
               emissive,
-              texture: glTex
+              texture: glTex,
+              textureWrap
             });
           }
         }
@@ -2270,7 +2296,8 @@
           metallic: item.metallic,
           roughness: item.roughness,
           emissive: item.emissive,
-          texture: item.texture
+          texture: item.texture,
+          textureWrap: item.textureWrap
         }));
       }
 
