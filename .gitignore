@@ -1,6 +1,7 @@
 # По умолчанию весь проект остаётся локальным. Публикуются только явно разрешённые файлы.
 /*
 !/.gitignore
+!/.gitattributes
 !/index.html
 !/clubfirst/
 !/clubfirst/**
