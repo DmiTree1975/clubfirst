@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+source_file='07 Общая презентация/07_Html_3D_format/index.html'
+target_file='clubfirst/index.html'
+if [ ! -f "$source_file" ]; then
+  echo "Ошибка: не найден исходный HTML: $source_file" >&2
+  exit 1
+fi
+source_hash=$(git hash-object --path="$target_file" "$source_file")
+while read -r local_ref local_oid remote_ref remote_oid; do
+  if [ "$remote_ref" = refs/heads/main ] && [ "$local_ref" != '(delete)' ]; then
+    committed_hash=$(git rev-parse "$local_oid:$target_file" 2>/dev/null || true)
+    if [ "$source_hash" != "$committed_hash" ]; then
+      echo 'Публикация остановлена: исходный HTML отличается от clubfirst/index.html в отправляемом коммите.' >&2
+      echo 'Создай новый commit: pre-commit скопирует и добавит актуальный HTML автоматически.' >&2
+      exit 1
+    fi
+  fi
+done

@@ -1,0 +1,24 @@
+# По умолчанию весь проект остаётся локальным. Публикуются только явно разрешённые файлы.
+/*
+!/.gitignore
+!/index.html
+!/clubfirst/
+!/clubfirst/**
+!/README.md
+!/.githooks/
+!/.githooks/**
+
+# Служебные и тяжёлые файлы остаются локальными даже внутри разрешённых папок.
+.obsidian/
+.trash/
+.cache/
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.swp
+*.pptx
+*.blend
+*.blend1
+*.fbx

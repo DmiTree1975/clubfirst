@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+source_file='07 Общая презентация/07_Html_3D_format/index.html'
+target_file='clubfirst/index.html'
+if [ ! -f "$source_file" ]; then
+  echo "Ошибка: не найден исходный HTML: $source_file" >&2
+  exit 1
+fi
+mkdir -p clubfirst
+cp "$source_file" "$target_file"
+git add -- "$target_file"
