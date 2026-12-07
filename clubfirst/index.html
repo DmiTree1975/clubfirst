@@ -2,21 +2,27 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111013" />
   <title>Экосистема аксессуаров для Club First × Magssory</title>
   <style>
     :root {
-      --bg-graphite: #121214;
-      --bg-surface: rgba(28, 28, 32, 0.78);
-      --bg-surface-strong: rgba(24, 24, 28, 0.9);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(255, 255, 255, 0.22);
-      --burgundy: #723136;
-      --burgundy-light: #964148;
-      --burgundy-glow: rgba(114, 49, 54, 0.45);
-      --text-primary: #f5f5f7;
-      --text-secondary: rgba(245, 245, 247, 0.68);
-      --text-muted: rgba(245, 245, 247, 0.42);
+      --bg-graphite: #111013;
+      --bg-surface: rgba(28, 26, 30, 0.88);
+      --bg-surface-strong: #211e23;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-hover: rgba(255, 255, 255, 0.3);
+      --burgundy: #a93546;
+      --burgundy-light: #ff8994;
+      --burgundy-glow: rgba(169, 53, 70, 0.27);
+      --text-primary: #fffaf7;
+      --text-secondary: #d3cbce;
+      --text-muted: #a89fa5;
+      --paper: #f7f3f0;
+      --paper-line: #ddd4d1;
+      --ink: #211a1e;
+      --ink-secondary: #5d4f54;
+      --gutter: clamp(16px, 4vw, 56px);
     }
 
     * {
@@ -38,59 +44,18 @@
       -webkit-user-select: none;
     }
 
-    /* ==================== ФОНОВАЯ СЕТКА ЦЕННОСТЕЙ CLUB FIRST ==================== */
-    .values-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      padding: 20px 5vw;
-      overflow: hidden;
-      mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.18) 95%);
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.18) 95%);
-    }
-
-    .values-column {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.045);
-      line-height: 2.35;
-      white-space: nowrap;
-    }
-
-    .values-column span.lit {
-      color: rgba(255, 255, 255, 0.2);
-      text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
-    }
-
-    @media (max-width: 768px) {
-      .values-backdrop {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 16px;
-        gap: 12px;
-      }
-      .values-column.hide-mobile {
-        display: none;
-      }
-    }
-
-    /* Радиальное студийное свечение на фоне */
     .ambient-glow {
       position: fixed;
       inset: 0;
-      z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 38%, rgba(114, 49, 54, 0.2) 0%, rgba(18, 18, 20, 0) 62%),
-        radial-gradient(circle at 50% 100%, rgba(35, 36, 42, 0.45) 0%, rgba(18, 18, 20, 0) 55%);
+        radial-gradient(ellipse at 74% 9%, #54212b 0%, transparent 52%),
+        linear-gradient(155deg, #1a1419, var(--bg-graphite) 68%);
+    }
+
+    button:focus-visible, .tool-btn:focus-within {
+      outline: 2px solid #ff9aa4;
+      outline-offset: 3px;
     }
 
     /* ==================== ТИТАНОВОЕ СТЕКЛО ==================== */
@@ -101,83 +66,56 @@
       border: 1px solid var(--border-subtle);
     }
 
-    /* ==================== ВЕРХНЯЯ ПАНЕЛЬ БРЕНДА ==================== */
+    /* ==================== ПРОГРЕСС ПРЕЗЕНТАЦИИ ==================== */
     .top-bar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      inset: 0 0 auto;
       z-index: 30;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 40px) 10px;
+      justify-content: flex-end;
+      padding: max(10px, env(safe-area-inset-top)) var(--gutter) 8px;
       pointer-events: none;
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      pointer-events: auto;
-    }
-
-    .brand-icon-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--burgundy);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand-text {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .brand-text span {
-      color: var(--burgundy-light);
-      margin: 0 4px;
     }
 
     .slide-indicator-pill {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      gap: 2px;
+      padding: 1px 12px 1px 8px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .dot-btn {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      padding: 0;
-      background: rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 36px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
       cursor: pointer;
-      transition: all 0.28s ease;
     }
 
-    .dot-btn.active {
-      width: 22px;
-      background: #ffffff;
+    .dot-btn::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #9e8f96;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .dot-btn.active::before {
+      width: 16px;
+      background: #fffaf7;
     }
 
     .counter-label {
-      margin-left: 4px;
+      margin-left: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
 
@@ -200,7 +138,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: calc(64px + env(safe-area-inset-top)) clamp(16px, 4vw, 40px) calc(74px + env(safe-area-inset-bottom));
+      padding: calc(60px + env(safe-area-inset-top)) var(--gutter) calc(76px + env(safe-area-inset-bottom));
       opacity: 0;
       visibility: hidden;
       transform: translateX(38px) scale(0.985);
@@ -220,158 +158,126 @@
       transform: translateX(-38px) scale(0.985);
     }
 
+    .slide:not(.slide-3d) {
+      justify-content: flex-start;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
     /* ==================== СЛАЙД 1: ТИТУЛЬНЫЙ ==================== */
     .hero-wrap {
-      width: 100%;
-      max-width: 880px;
-      display: flex;
-      flex-direction: column;
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
       align-items: center;
-      text-align: center;
+      width: min(100%, 1120px);
+      margin-block: auto;
+      gap: clamp(28px, 6vw, 86px);
+    }
+
+    .hero-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(10px, 1.8vw, 20px);
+      margin-bottom: clamp(20px, 4vh, 38px);
+    }
+
+    .hero-logo {
+      display: block;
+      width: clamp(98px, 11vw, 152px);
+      height: auto;
+    }
+
+    .hero-logos-separator {
+      color: var(--burgundy-light);
+      font-size: clamp(15px, 2vw, 21px);
+      line-height: 1;
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(28px, 5.2vw, 56px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.75);
+      font-size: clamp(42px, 5.2vw, 82px);
+      font-weight: 720;
+      line-height: 1;
+      letter-spacing: -0.062em;
+      text-wrap: balance;
     }
 
-    .collab-badge {
-      margin-top: 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 24px;
-      border-radius: 10px;
-      background: var(--burgundy);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 34px var(--burgundy-glow);
-      font-size: clamp(11px, 1.4vw, 13px);
+    .hero-title-accent {
+      display: block;
+      color: var(--burgundy-light);
+    }
+
+    .directions-panel {
+      padding: clamp(18px, 3vw, 34px);
+      border-radius: clamp(19px, 2.4vw, 30px);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.20);
+    }
+
+    .directions-title {
+      margin: 0 0 6px;
+      color: var(--ink-secondary);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: .07em;
       text-transform: uppercase;
-      color: #ffffff;
     }
 
-    .collab-badge .sep {
-      opacity: 0.6;
-      font-weight: 400;
+    .directions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
-    .directions-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      margin-top: clamp(26px, 4.5vh, 46px);
-    }
-
-    .directions-grid {
+    .direction-item {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .direction-card {
-      padding: 16px 20px;
-      border-radius: 14px;
-      font-size: clamp(14px, 1.8vw, 17px);
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.94);
-      letter-spacing: -0.01em;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .direction-card:hover {
-      border-color: rgba(150, 65, 72, 0.6);
-      transform: translateY(-2px);
-    }
-
-    .center-cross {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 34px;
-      height: 34px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: var(--bg-graphite);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-    }
-
-    .center-cross::before,
-    .center-cross::after {
-      content: "";
-      position: absolute;
-      width: 16px;
-      height: 1.5px;
-      background: var(--burgundy-light);
-    }
-    .center-cross::before { transform: rotate(45deg); }
-    .center-cross::after { transform: rotate(-45deg); }
-
-    @media (max-width: 560px) {
-      .directions-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .center-cross {
-        display: none;
-      }
-      .direction-card {
-        padding: 12px 16px;
-      }
-    }
-
-    .hero-cta-btn {
-      margin-top: clamp(26px, 4.5vh, 44px);
-      display: inline-flex;
+      grid-template-columns: 7px minmax(0, 1fr);
       align-items: center;
       gap: 12px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      transition: background 0.25s ease, transform 0.2s ease;
+      min-height: 48px;
+      padding-block: 9px;
+      font-size: clamp(15px, 1.6vw, 21px);
+      font-weight: 620;
+      line-height: 1.24;
+      letter-spacing: -.025em;
     }
 
-    .hero-cta-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      transform: translateY(-1px);
-    }
+    .direction-item + .direction-item { border-top: 1px solid var(--paper-line); }
 
-    .pulse-dot {
-      position: relative;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--burgundy-light);
-    }
-    .pulse-dot::after {
+    .direction-item::before {
       content: "";
-      position: absolute;
-      inset: 0;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--burgundy-light);
-      animation: pulseAnim 2s infinite;
+      background: var(--burgundy);
     }
-    @keyframes pulseAnim {
-      0% { transform: scale(1); opacity: 0.9; }
-      75% { transform: scale(2.1); opacity: 0; }
-      100% { transform: scale(2.1); opacity: 0; }
+
+    @media (max-width: 760px) {
+      .hero-wrap {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 560px;
+        gap: clamp(18px, 4vh, 32px);
+      }
+
+      .hero-logos { margin-bottom: clamp(16px, 3.2vh, 26px); }
+
+      .hero-title {
+        font-size: clamp(34px, 8.5vw, 56px);
+        line-height: 1.02;
+      }
+
+      .direction-item { min-height: 38px; }
+    }
+
+    @media (max-height: 560px) and (max-width: 760px) {
+      .hero-wrap { gap: 15px; }
+      .hero-logos { margin-bottom: 12px; }
+      .hero-title { font-size: clamp(29px, 7.5vw, 38px); }
+      .directions-panel { padding: 14px 16px 10px; }
+      .direction-item { min-height: 34px; padding-block: 7px; }
     }
 
     /* ==================== СЛАЙД 2: 3D-ПРОСМОТРЩИК ==================== */
@@ -566,16 +472,13 @@
 
     /* ==================== СЛАЙД 3: ПАРТНЕРСТВО И ЗАПУСК ==================== */
     .slide3-container {
-      width: 100%;
-      max-width: 980px;
-      max-height: 100%;
-      overflow-y: auto;
-      padding: 4px;
+      flex: 0 0 auto;
+      width: min(100%, 1120px);
+      margin-block: auto;
     }
 
     .slide3-header {
-      text-align: center;
-      margin-bottom: clamp(18px, 3vh, 32px);
+      margin-bottom: clamp(18px, 4vh, 38px);
     }
 
     .slide3-kicker {
@@ -590,9 +493,10 @@
 
     .slide3-title {
       margin: 0;
-      font-size: clamp(22px, 3.8vw, 36px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 720;
+      line-height: 1.02;
+      letter-spacing: -.055em;
       color: #ffffff;
     }
 
@@ -611,69 +515,48 @@
 
     .feature-card {
       border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.25s ease;
-    }
-
-    .feature-card:hover {
-      border-color: rgba(150, 65, 72, 0.55);
-    }
-
-    .feature-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+      padding: clamp(16px, 2.3vw, 27px);
+      background: var(--paper);
+      border: 1px solid var(--paper-line);
+      color: var(--ink);
     }
 
     .feature-num {
+      display: block;
+      margin-bottom: 10px;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
+      font-weight: 750;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      color: var(--burgundy-light);
-    }
-
-    .feature-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.85);
+      color: #983246;
     }
 
     .feature-title {
       margin: 0 0 8px;
-      font-size: 17px;
+      font-size: clamp(16px, 1.65vw, 22px);
       font-weight: 700;
-      color: #ffffff;
-      line-height: 1.3;
+      line-height: 1.2;
+      letter-spacing: -.025em;
     }
 
     .feature-text {
       margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
     }
 
     .cta-banner {
       margin-top: 18px;
       border-radius: 18px;
       padding: 20px 24px;
-      background: linear-gradient(120deg, #471c20 0%, #723136 50%, #471c20 100%);
+      background: #923044;
       border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 14px 36px rgba(114, 49, 54, 0.38);
+      box-shadow: 0 14px 32px var(--burgundy-glow);
     }
 
     @media (max-width: 680px) {
@@ -730,7 +613,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px clamp(16px, 4vw, 40px) max(14px, env(safe-area-inset-bottom));
+      padding: 8px var(--gutter) max(12px, env(safe-area-inset-bottom));
       pointer-events: none;
     }
 
@@ -739,10 +622,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 18px;
+      min-height: 44px;
+      padding: 8px 17px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -764,18 +648,10 @@
       pointer-events: none;
     }
 
-    .nav-hint {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.32);
-    }
+    .nav-btn.prev:disabled { visibility: hidden; }
 
-    @media (max-width: 768px) {
-      .nav-hint, .brand-text {
-        display: none;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .dot-btn::before, .nav-btn { transition: none; }
     }
 
     /* ==================== УВЕДОМЛЕНИЯ (TOAST) ==================== */
@@ -810,62 +686,16 @@
 </head>
 <body>
 
-  <!-- Фоновая матрица ценностей Club First -->
-  <div class="values-backdrop" aria-hidden="true">
-    <div class="values-column">
-      <span>СООБЩЕСТВО</span><span>ВДОХНОВЕНИЕ</span><span>ЛИДЕРЫ</span><span>ДОВЕРИЕ</span>
-      <span>САМОРАЗВИТИЕ</span><span>ПОДДЕРЖКА</span><span>ОТКРЫТОСТЬ</span><span>СВЯЗИ</span>
-      <span>ВЗАИМОУВАЖЕНИЕ</span><span class="lit">ПРОФЕССИОНАЛИЗМ</span><span>ВДОХНОВЕНИЕ</span>
-      <span>СООБЩЕСТВО</span><span>ДОВЕРИЕ</span><span>ЛИДЕРЫ</span><span>ОТКРЫТОСТЬ</span>
-      <span>САМОРАЗВИТИЕ</span><span>ПОДДЕРЖКА</span><span class="lit">ВДОХНОВЕНИЕ</span>
-      <span>СООБЩЕСТВО</span><span>ЛИДЕРЫ</span><span>ДОВЕРИЕ</span><span>ОТКРЫТОСТЬ</span>
-    </div>
-    <div class="values-column">
-      <span>ПРОФЕССИОНАЛИЗМ</span><span>СВЯЗИ</span><span>ПОДДЕРЖКА</span><span class="lit">ДОВЕРИЕ</span>
-      <span>ВЗАИМОУВАЖЕНИЕ</span><span>ОТКРЫТОСТЬ</span><span>ЛИДЕРЫ</span><span>СООБЩЕСТВО</span>
-      <span>САМОРАЗВИТИЕ</span><span>ВДОХНОВЕНИЕ</span><span>СВЯЗИ</span><span>ПРОФЕССИОНАЛИЗМ</span>
-      <span>ОТКРЫТОСТЬ</span><span>СООБЩЕСТВО</span><span>ПОДДЕРЖКА</span><span>ЛИДЕРЫ</span>
-      <span class="lit">ВДОХНОВЕНИЕ</span><span>ДОВЕРИЕ</span><span>САМОРАЗВИТИЕ</span>
-      <span>ПОДДЕРЖКА</span><span>ОТКРЫТОСТЬ</span><span class="lit">СООБЩЕСТВО</span>
-    </div>
-    <div class="values-column hide-mobile">
-      <span>ВЗАИМОУВАЖЕНИЕ</span><span>ЛИДЕРЫ</span><span>СООБЩЕСТВО</span><span>ОТКРЫТОСТЬ</span>
-      <span>САМОРАЗВИТИЕ</span><span>ВДОХНОВЕНИЕ</span><span>ПРОФЕССИОНАЛИЗМ</span><span>СВЯЗИ</span>
-      <span>ДОВЕРИЕ</span><span>ПОДДЕРЖКА</span><span>САМОРАЗВИТИЕ</span><span>ВЗАИМОУВАЖЕНИЕ</span>
-      <span>ДОВЕРИЕ</span><span>ЛИДЕРЫ</span><span>СВЯЗИ</span><span>СООБЩЕСТВО</span>
-      <span>ВДОХНОВЕНИЕ</span><span class="lit">ОТКРЫТОСТЬ</span><span>ПРОФЕССИОНАЛИЗМ</span>
-      <span>ПОДДЕРЖКА</span><span>ЛИДЕРЫ</span><span>ДОВЕРИЕ</span>
-    </div>
-    <div class="values-column hide-mobile">
-      <span>ОТКРЫТОСТЬ</span><span>ПОДДЕРЖКА</span><span>ПРОФЕССИОНАЛИЗМ</span><span class="lit">ВДОХНОВЕНИЕ</span>
-      <span>СВЯЗИ</span><span>ВЗАИМОУВАЖЕНИЕ</span><span>СООБЩЕСТВО</span><span>ДОВЕРИЕ</span>
-      <span>ЛИДЕРЫ</span><span>САМОРАЗВИТИЕ</span><span>ПОДДЕРЖКА</span><span>ОТКРЫТОСТЬ</span>
-      <span>ВДОХНОВЕНИЕ</span><span>ПРОФЕССИОНАЛИЗМ</span><span>ДОВЕРИЕ</span><span>СВЯЗИ</span>
-      <span>СООБЩЕСТВО</span><span class="lit">ЛИДЕРЫ</span><span>ВЗАИМОУВАЖЕНИЕ</span>
-      <span class="lit">САМОРАЗВИТИЕ</span><span>ПОДДЕРЖКА</span><span>ОТКРЫТОСТЬ</span>
-    </div>
-  </div>
-
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- Верхняя панель навигации -->
   <header class="top-bar">
-    <div class="brand-lockup">
-      <div class="brand-icon-box">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-          <path d="M16 5H9C6.79086 5 5 6.79086 5 9V15C5 17.2091 6.79086 19 9 19H12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M11 10H19M11 14H16.5M11 10V19" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="brand-text">Club First <span>×</span> Magssory</div>
-    </div>
-
-    <div class="slide-indicator-pill glass-panel">
-      <button type="button" class="dot-btn active" onclick="goToSlide(0)" aria-label="Слайд 1"></button>
+    <nav class="slide-indicator-pill glass-panel" aria-label="Слайды презентации">
+      <button type="button" class="dot-btn active" aria-current="true" onclick="goToSlide(0)" aria-label="Слайд 1"></button>
       <button type="button" class="dot-btn" onclick="goToSlide(1)" aria-label="Слайд 2"></button>
       <button type="button" class="dot-btn" onclick="goToSlide(2)" aria-label="Слайд 3"></button>
       <span id="counterLabel" class="counter-label">1 / 3</span>
-    </div>
+    </nav>
   </header>
 
   <!-- Контейнер слайдов -->
@@ -874,32 +704,24 @@
     <!-- ==================== СЛАЙД 1: ТИТУЛЬНЫЙ ==================== -->
     <section id="slide-0" class="slide active">
       <div class="hero-wrap">
-        <h1 class="hero-title">Экосистема аксессуаров<br />для Club First</h1>
-
-        <div class="collab-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M16 5H9C6.79086 5 5 6.79086 5 9V15C5 17.2091 6.79086 19 9 19H12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M11 10H19M11 14H16.5M11 10V19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <span>CLUBFIRST</span>
-          <span class="sep">×</span>
-          <span>MAGSSORY</span>
-        </div>
-
-        <div class="directions-wrapper">
-          <div class="directions-grid">
-            <div class="direction-card glass-panel">Подарки для Dream Team</div>
-            <div class="direction-card glass-panel">Подарки спикерам</div>
-            <div class="direction-card glass-panel">Оснащение переговорных</div>
-            <div class="direction-card glass-panel">Продажи мерча Club First</div>
+        <div class="hero-intro">
+          <div class="hero-logos">
+            <img class="hero-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ0ZfeDVGX2xhYmxlX3g1Rl90ZXh0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDc5OS4zNyAxMjcuNTYiPgogIDwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyOS41LjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiAyLjEuMCBCdWlsZCAxNDEpICAtLT4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLnN0MCB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTQ1Ljc0LDE5LjQ0aDgxLjc3Vi4wMVM0MS42LjAxLDQxLjYuMDFjLTEyLjEzLjY2LTIzLjI4LDUuMjUtMzEuMDgsMTMuMjVDMy42OSwyMC4yNywwLDI5Ljc1LDAsMzkuNTR2NDguNjRjMCw4LjcyLDIuOTMsMTcuMjQsOC41MiwyMy45Myw3Ljc2LDkuMjgsMTkuNzMsMTQuNjksMzIuNzYsMTUuNDRoMjMuNDR2LTM2LjA0aDQyLjcxdi0xOS4xM2gtNDIuNzF2LTE2LjloNjIuOHYtMTkuNDVINDUuNnY3Mi4wNmMtOC42NC0uODUtMTcuMzktNC42Ny0yMS45NC0xMi4zMy0zLjkzLTYuNjItMy44OS0xMi4wMS00LjE5LTE5LjQtLjQtMTAuMDMtLjgxLTIxLjIxLDAtMzEuMjIsMS4yMy0xNS4wOCwxMS40NC0yNC40NCwyNi4yNy0yNS43WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik00NTcuNzMsNjMuMWgtLjAxYzE1LjYxLTE3LjQzLDUuNzgtNDEuNy0xMi4yNy00MS43aC00MC43NHY4Ni40Mmg0Mi43MWMxOS44NiwwLDMxLjQyLTMxLjk4LDEwLjMxLTQ0LjcyWk00NDEuNTYsMzcuMTFjMi45MiwwLDUuNCwyLjUyLDYuNDUsNS4wNCwxLjI0LDIuOTgsMS4wMSw2LjU4LS4yNCw5LjU1LTEuMjYsMy0zLjkxLDUuMDUtNy4yMyw1LjA1aC0xOS4xNHYtMTkuNjRoMjAuMTZaTTQ0Ny4zMyw5MS4wMWgwYy0xLjAxLjcxLTIuMjEsMS4wOS0zLjQ1LDEuMDloLTIyLjQ5di0yMC42MmgyMi4zM2MxLjM0LDAsMi42Ni40LDMuNzQsMS4xOSw2LjI2LDQuNTQsNi4yMiwxMy44Ny0uMTMsMTguMzRaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTYzMC45OSwyMS40aC00MC43M3Y4Ni40MmgxNi42OXYtMzAuNDRoMTMuNzRsMTYuNjksMzAuNDRoMTcuNjdsLTE4LjY4LTMyLjg4YzI3LjM0LTExLjIxLDE4LjY2LTUzLjU0LTUuMzgtNTMuNTRaTTYyOS4wMyw2Mi42NWgwcy0yMi4wOS0uMDEtMjIuMDktLjAxdi0yNS41M2gxOS45NmM1LjY0LDAsMTEuNTMsNS43MSwxMS41MywxMS42MSwwLDYuNTUtMy40OCwxMy4zNC05LjQsMTMuOTNaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTM2OC4zOCw4My43NmMwLDEyLjQ0LTMyLjQsMTIuNDQtMzIuNCwwVjIxLjRoLTE2LjY5djY0LjMzYzAsMzEuMjUsNjUuNzgsMzAuMzMsNjUuNzguOThWMjEuNGgtMTYuNjl2NjIuMzZaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTY4Ni43OCw1MC41M2gwYy02LjY5LTcuOTIsMS45My0xNS4zNyw5Ljk5LTE1LjM3LDkuOTgsMCwxNS45MSwxMC42NCwxNy40OCwxMC42NmwxMi4wNS02Ljc0Yy0xMC4zOC0zNC43Ny03My4yMS0xOS4zMi01Ni4wNSwxNi43LDcuNzYsMTYuMjksNDAuNywxMy44OSw0Mi43LDI2LjYuOCw1LjExLTMuMTMsOS4xMS03LjIzLDEwLjEtMTEuNzEsMi44NC0yMS45My0xLjA4LTI3LjU5LTEyLjFsLTEyLjg0LDcuOGM4LjQ5LDMxLjg3LDY5LjY3LDI4LjM0LDY0LjI4LTkuMjUtMy4xOS0yMi4yNi0zNC41Ny0xOC42Ni00Mi43OS0yOC40WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNzYuOTYsNTkuMjNoLS4wMWMyLjktMjUuOTcsMzcuNzEtMzIuMjQsNTEuNTItMTEuNDNsMTMuMTUtOS4wNWMtOS41Mi0xNC44My0yNi4wNC0yMS4wMi00My4zLTE5LjA0LTM4LjY4LDQuNDQtNTEuODMsNTYuMjItMjEuODUsODAuMjMsMTkuOTIsMTUuOTUsNTIuMDMsMTIuMTMsNjUuMTctMTAuMTZsLTEzLjE3LTguMThjLTIwLjYxLDIzLjM0LTU1LjE5LDEwLjYxLTUxLjUxLTIyLjM3WiIvPgogIDxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iNDg0LjIyIDEwNy44MiA1MDAuOTEgMTA3LjgyIDUwMC45MSA3NC40MyA1MzUuMjggNzQuNDMgNTM1LjI4IDU4LjcyIDUwMC45MSA1OC43MiA1MDAuOTEgMzcuMTEgNTM2LjI2IDM3LjExIDUzNi4yNiAyMS40IDQ4NC4yMiAyMS40IDQ4NC4yMiAxMDcuODIiLz4KICA8cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjczNS41NiAyMS40IDczNS41NiAzNy4xMSA3NTkuMTIgMzcuMTEgNzU5LjEyIDEwNy44MiA3NzUuODEgMTA3LjgyIDc3NS44MSAzNy4xMSA3OTkuMzcgMzcuMTEgNzk5LjM3IDIxLjQgNzM1LjU2IDIxLjQiLz4KICA8cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjI3NC4xMyAyMS40IDI1Ny40NCAyMS40IDI1Ny40NCAxMDcuODIgMzA3LjUxIDEwNy44MiAzMDcuNTEgOTIuMTEgMjc0LjEzIDkyLjExIDI3NC4xMyAyMS40Ii8+CiAgPHJlY3QgY2xhc3M9InN0MCIgeD0iNTUyLjk1IiB5PSIyMS40IiB3aWR0aD0iMTYuNjkiIGhlaWdodD0iODYuNDIiLz4KPC9zdmc+" alt="Club First" width="799" height="128" />
+            <span class="hero-logos-separator" aria-hidden="true">×</span>
+            <img class="hero-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTWFnc3NvcnlUZXh0X3g1Rl93aGl0ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA4MzYuMjIgMTI3LjU2Ij4KICA8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMjkuNS4xLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogMi4xLjAgQnVpbGQgMTQxKSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICNmZmY7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMTMuMjcsMTA2LjloLTE1Ljg1di02Mi45NmwtMzAuOCw2Mi45NmgtMTYuNzZsLTMwLjgtNjMuNDF2NjMuNDFIMy4yVjIzLjExaDIyLjY1bDMyLjE2LDY1LjY4TDkwLjYyLDIyLjY1aDIyLjY1djg0LjI1WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMjAuNjIsMTA0LjY0djIuMjZoLTE2LjMxbC04LjYxLTE5LjAyaC00NC4zOWwtOC42MSwxOS4wMmgtMTYuNzZ2LTIuMjZsMzguNS04MS41M2gxNy42N2wzOC41LDgxLjUzWk0xODguOTEsNzMuMzlsLTE1Ljg1LTM0LjQyLTE1LjQsMzQuNDJoMzEuMjVaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTMyMi45OSw2MS42MXY0NS4zaC0xNC40OWwtLjQ1LTguNjFjLTguMTUsNi43OS0xOS4wMiw5Ljk3LTMyLjYxLDkuOTctMTAuNDIsMC0xOS4wMi0xLjgxLTI2LjcyLTQuOTgtNy43LTMuMTctMTMuNTktOC42MS0xNy42Ny0xNC45NS00LjA4LTYuMzQtNi4zNC0xNC4wNC02LjM0LTIyLjY1di0xLjgxYzAtOC42MSwyLjI2LTE1Ljg1LDYuMzQtMjIuNjUsNC4wOC02LjM0LDkuOTctMTEuMzIsMTcuNjctMTQuOTUsNy43LTMuNjIsMTYuMzEtNS40NCwyNi43Mi01LjQ0LDkuNTEsMCwxNy42NywxLjM2LDI0LjkxLDMuNjIsNy4yNSwyLjI2LDEyLjY4LDUuODksMTYuNzYsMTAuODdzNS44OSw5Ljk3LDUuODksMTYuMzF2LjQ1aC0xNi4zMXYtLjQ1YzAtMi43Mi0xLjM2LTUuNDQtNC4wOC03LjdzLTYuMzQtNC41My0xMS4zMi01Ljg5Yy00LjUzLTEuMzYtOS45Ny0yLjI2LTE1LjQtMi4yNi0xMC44NywwLTE5LjQ4LDIuMjYtMjUuMzcsNy4yNS01Ljg5LDQuOTgtOS4wNiwxMS43OC05LjA2LDIwLjM4djIuMjZjMCw5LjA2LDIuNzIsMTUuODUsOC42MSwyMC4zOHMxNC40OSw3LjI1LDI1LjM3LDcuMjVjNi43OSwwLDEyLjY4LS45MSwxOC4xMi0zLjE3LDUuNDQtMS44MSw5Ljk3LTQuNTMsMTMuMTQtOC4xNXYtNi4zNGgtNDMuMDN2LTE0LjQ5aDU5LjM0czAsLjQ1LDAsLjQ1WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNDkuMjYsMTAxLjQ3Yy03LjI1LTQuOTgtMTAuNDItMTIuMjMtMTAuNDItMjEuMjl2LTEuMzZoMTUuODV2MS4zNmMwLDkuNTEsOS4wNiwxNC40OSwyNi43MiwxNC40OSw3LjcsMCwxMy41OS0uOTEsMTcuNjctMi43Miw0LjA4LTEuODEsNS44OS00LjUzLDUuODktNy43di0xLjM2YzAtMy4xNy0xLjM2LTUuNDQtMy42Mi02Ljc5cy02Ljc5LTIuNzItMTMuMTQtMy42MmwtMjAuMzgtMi43MmMtMTguNTctMi43Mi0yNy42My05Ljk3LTI3LjYzLTIyLjY1di0xLjM2YzAtNy43LDMuNjItMTMuNTksOS45Ny0xOC4xMiw2Ljc5LTQuNTMsMTYuMzEtNi4zNCwyOC45OS02LjM0czIzLjEsMi4yNiwyOS45LDcuMjVjNi43OSw0LjUzLDEwLjQyLDExLjMyLDEwLjQyLDIwLjM4djEuMzZoLTE1Ljg1di0xLjM2YzAtOC42MS04LjE1LTEzLjE0LTI0LjAxLTEzLjE0LTcuMjUsMC0xMy4xNC45MS0xNi43NiwyLjcyLTQuMDgsMS44MS01Ljg5LDQuMDgtNS44OSw3LjI1di45MWMwLDIuNzIuOTEsNC41MywzLjYyLDUuODksMi4yNiwxLjM2LDYuMzQsMi4yNiwxMS43OCwzLjE3bDIwLjM4LDIuNzJjOS45NywxLjM2LDE3LjIxLDQuMDgsMjIuMTksNy43czcuMjUsOS4wNiw3LjI1LDE1Ljg1djEuMzZjMCw4LjE1LTMuNjIsMTQuMDQtMTAuNDIsMTguNTctNy4yNSw0LjUzLTE3LjIxLDYuNzktMzAuMzUsNi43OS0xNC45NSwwLTI1LjM3LTIuNzItMzIuMTYtNy4yNVoiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDQ4LjAxLDEwMS40N2MtNy4yNS00Ljk4LTEwLjQyLTEyLjIzLTEwLjQyLTIxLjI5di0xLjM2aDE1Ljg1djEuMzZjMCw5LjUxLDkuMDYsMTQuNDksMjYuNzIsMTQuNDksNy43LDAsMTMuNTktLjkxLDE3LjY3LTIuNzIsNC4wOC0xLjgxLDUuODktNC41Myw1Ljg5LTcuN3YtMS4zNmMwLTMuMTctMS4zNi01LjQ0LTMuNjItNi43OS0yLjI2LTEuMzYtNi43OS0yLjcyLTEzLjE0LTMuNjJsLTIwLjM4LTIuNzJjLTE4LjU3LTIuNzItMjcuNjMtOS45Ny0yNy42My0yMi42NXYtMS4zNmMwLTcuNywzLjYyLTEzLjU5LDkuOTctMTguMTIsNi43OS00LjUzLDE2LjMxLTYuMzQsMjguOTktNi4zNHMyMy4xLDIuMjYsMjkuOSw3LjI1YzYuNzksNC41MywxMC40MiwxMS4zMiwxMC40MiwyMC4zOHYxLjM2aC0xNS44NXYtMS4zNmMwLTguNjEtOC4xNS0xMy4xNC0yNC4wMS0xMy4xNC03LjI1LDAtMTMuMTQuOTEtMTYuNzYsMi43Mi00LjA4LDEuODEtNS44OSw0LjA4LTUuODksNy4yNXYuOTFjMCwyLjcyLjkxLDQuNTMsMy42Miw1Ljg5LDIuMjYsMS4zNiw2LjM0LDIuMjYsMTEuNzgsMy4xN2wyMC4zOCwyLjcyYzkuOTcsMS4zNiwxNy4yMSw0LjA4LDIyLjE5LDcuNyw0Ljk4LDMuNjIsNy4yNSw5LjA2LDcuMjUsMTUuODV2MS4zNmMwLDguMTUtMy42MiwxNC4wNC0xMC40MiwxOC41Ny03LjI1LDQuNTMtMTcuMjEsNi43OS0zMC4zNSw2Ljc5LTE0LjQ5LDAtMjQuOTEtMi43Mi0zMi4xNi03LjI1WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01NTguNTMsMTAzLjI4Yy03LjI1LTMuNjItMTMuMTQtOC42MS0xNy4yMS0xNC45NS00LjA4LTYuMzQtNS44OS0xNC4wNC01Ljg5LTIyLjY1di0xLjM2YzAtOC42MSwxLjgxLTE2LjMxLDUuODktMjIuNjUsNC4wOC02LjM0LDkuOTctMTEuMzIsMTcuMjEtMTQuOTUsNy4yNS0zLjYyLDE1Ljg1LTUuNDQsMjUuODItNS40NHMxOC41NywxLjgxLDI1LjgyLDUuNDRjNy4yNSwzLjYyLDEzLjE0LDguNjEsMTcuMjEsMTQuOTUsNC4wOCw2LjM0LDUuODksMTQuMDQsNS44OSwyMi42NXYxLjM2YzAsOC42MS0xLjgxLDE2LjMxLTUuODksMjIuNjUtNC4wOCw2LjM0LTkuNTEsMTEuMzItMTcuMjEsMTQuOTUtNy4yNSwzLjYyLTE1Ljg1LDUuNDQtMjUuODIsNS40NHMtMTguNTctMS44MS0yNS44Mi01LjQ0Wk02MDguODEsODYuNTJjNS44OS00Ljk4LDguNjEtMTEuNzgsOC42MS0yMC4zOHYtMS44MWMwLTguNjEtMi43Mi0xNS44NS04LjYxLTIwLjM4LTUuODktNC41My0xMy41OS03LjI1LTI0LjAxLTcuMjVzLTE4LjU3LDIuMjYtMjQuMDEsNy4yNWMtNS44OSw0Ljk4LTguNjEsMTEuNzgtOC42MSwyMC4zOHYxLjgxYzAsOC42MSwyLjcyLDE1LjQsOC42MSwyMC4zOCw1Ljg5LDQuOTgsMTMuNTksNy4yNSwyNC4wMSw3LjI1czE4LjEyLTIuNzIsMjQuMDEtNy4yNVoiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNzI4LjM5LDY3Ljk1Yy00LjUzLDQuNTMtMTAuODcsNy4yNS0xOS4wMiw4LjE1bDI1LjM3LDI4LjU0djIuMjZoLTE4LjU3bC0yNy42My0zMC44aC0yMS43NHYzMC44aC0xNS40VjIzLjExaDUyLjU0YzkuOTcsMCwxNy4yMSwyLjI2LDIzLjEsNy4yNSw1LjQ0LDQuNTMsOC4xNSwxMS4zMiw4LjE1LDE5LjQ4djEuMzZjMCw2Ljc5LTIuMjYsMTIuMjMtNi43OSwxNi43NmgwWk03MTguODcsNDguOTNjMC0zLjYyLTEuMzYtNi4zNC00LjA4LTguNjEtMi43Mi0yLjI2LTYuMzQtMy4xNy0xMS4zMi0zLjE3aC0zNi4yNHYyNC45MWgzNi4yNGM0Ljk4LDAsOC42MS0uOTEsMTEuMzItMy4xN3M0LjA4LTQuOTgsNC4wOC04LjYxdi0xLjM2WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04MzMuMDIsMjMuMTF2Mi4yNmwtMzguMDUsNDguOTJ2MzIuNjFoLTE1Ljg1di0zMi42MWwtMzguMDUtNDguOTJ2LTIuMjZoMTguMTJsMjguMDgsMzYuMjQsMjguMDgtMzYuMjRoMTcuNjdaIi8+Cjwvc3ZnPg==" alt="Magssory" width="836" height="128" />
           </div>
-          <div class="center-cross" aria-hidden="true"></div>
+          <h1 class="hero-title">Экосистема аксессуаров <span class="hero-title-accent">для Club First</span></h1>
         </div>
 
-        <button type="button" class="hero-cta-btn" onclick="goToSlide(1)">
-          <span class="pulse-dot"></span>
-          <span>Изучить 3D-концепт →</span>
-        </button>
+        <div class="directions-panel">
+          <h2 class="directions-title">Направления</h2>
+          <ul class="directions-list">
+            <li class="direction-item">Подарки для Dream Team</li>
+            <li class="direction-item">Оснащение переговорных</li>
+            <li class="direction-item">Подарки спикерам</li>
+            <li class="direction-item">Продажи мерча Club First</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -980,14 +802,7 @@
         <div class="cards-grid-3">
           <article class="feature-card glass-panel">
             <div>
-              <div class="feature-top">
-                <span class="feature-num">01 / Брендирование</span>
-                <div class="feature-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-              </div>
+              <span class="feature-num">Брендирование</span>
               <h3 class="feature-title">Гравировка и кастомная упаковка</h3>
               <p class="feature-text">
                 Прецизионная лазерная гравировка монограммы Club First на анодированном титане и магните MagSafe. Подарочный бокс с тиснением и персональной открыткой.
@@ -997,15 +812,7 @@
 
           <article class="feature-card glass-panel">
             <div>
-              <div class="feature-top">
-                <span class="feature-num">02 / Тиражи и сроки</span>
-                <div class="feature-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                  </svg>
-                </div>
-              </div>
+              <span class="feature-num">Тиражи и сроки</span>
               <h3 class="feature-title">Гибкие партии от 30 штук за 7 дней</h3>
               <p class="feature-text">
                 Базовые док-станции в наличии на складе: сигнальный образец с гравировкой CF готовим за 2–3 рабочих дня, серийную партию отгружаем от 7 дней.
@@ -1015,14 +822,7 @@
 
           <article class="feature-card glass-panel">
             <div>
-              <div class="feature-top">
-                <span class="feature-num">03 / Интеграция</span>
-                <div class="feature-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-              </div>
+              <span class="feature-num">Интеграция</span>
               <h3 class="feature-title">Единый стандарт для всего клуба</h3>
               <p class="feature-text">
                 Комплексное закрытие задач: статусные подарки спикерам форумов, welcome-паки для Dream Team, оснащение переговорных комнат и капсула мерча.
@@ -1046,7 +846,7 @@
   </main>
 
   <!-- Нижняя панель переключения слайдов -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Переключение слайдов">
     <button type="button" id="btnPrev" class="nav-btn prev glass-panel" onclick="prevSlide()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
         <path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1054,10 +854,8 @@
       <span>Назад</span>
     </button>
 
-    <span class="nav-hint">Листайте стрелками ← → или свайпом</span>
-
     <button type="button" id="btnNext" class="nav-btn next" onclick="nextSlide()">
-      <span>Далее</span>
+      <span id="nextSlideLabel">Смотреть 3D</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
         <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -1472,6 +1270,7 @@ a.INVALID_PARAMETER=rd();a.UNSUPPORTED_VERSION=sd();a.UNKNOWN_VERSION=td()}za?b(
     const counterLabel = document.getElementById('counterLabel');
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
+    const nextSlideLabel = document.getElementById('nextSlideLabel');
 
     function renderSlideState() {
       slideEls.forEach((el, idx) => {
@@ -1482,11 +1281,13 @@ a.INVALID_PARAMETER=rd();a.UNSUPPORTED_VERSION=sd();a.UNKNOWN_VERSION=td()}za?b(
 
       dotEls.forEach((dot, idx) => {
         dot.classList.toggle('active', idx === activeSlide);
+        dot.setAttribute('aria-current', idx === activeSlide ? 'true' : 'false');
       });
 
       counterLabel.textContent = `${activeSlide + 1} / ${totalSlides}`;
       btnPrev.disabled = activeSlide === 0;
       btnNext.disabled = activeSlide === totalSlides - 1;
+      nextSlideLabel.textContent = activeSlide === 0 ? 'Смотреть 3D' : 'Далее';
 
       if (activeSlide === 1 && glRenderer) {
         glRenderer.resize();
