@@ -82,8 +82,7 @@
       display: flex;
       align-items: center;
       gap: 2px;
-      padding: 1px 12px 1px 8px;
-      border-radius: 999px;
+      padding: 2px 13px 2px 9px;
     }
 
     .dot-btn {
@@ -894,10 +893,9 @@
     #slide-0 .direction-link:focus-visible,
     #slide-0 .hero-next:focus-visible { outline-color: var(--cover-accent-outline); }
 
-    body:has(#slide-0.active) .slide-indicator-pill {
-      background: rgb(16 15 16 / 63%);
-      border-color: rgb(240 229 209 / 22%);
-    }
+    body:has(.dt-paper.active, .dt-collection.active) .dot-btn::before { background: #79676d; }
+    body:has(.dt-paper.active, .dt-collection.active) .dot-btn.active::before { background: #332028; }
+    body:has(.dt-paper.active, .dt-collection.active) .counter-label { color: #332028; }
     body:has(#slide-0.active) .counter-label { color: #f0e5d1; }
     body:has(#slide-0.active) .dot-btn::before { background: #f0e5d16e; }
     body:has(#slide-0.active) .dot-btn.active::before { background: #f0e5d1; }
@@ -954,7 +952,7 @@
     }
 
     @media (max-width: 520px) {
-      body:has(#slide-0.active) .slide-indicator-pill { padding-inline: 5px 8px; }
+      body:has(#slide-0.active) .slide-indicator-pill { padding-inline: 6px 9px; }
       body:has(#slide-0.active) .dot-btn { width: 16px; }
       body:has(#slide-0.active) .counter-label { margin-left: 2px; }
     }
@@ -966,7 +964,7 @@
 
   <!-- Верхняя панель навигации -->
   <header class="top-bar">
-    <nav class="slide-indicator-pill glass-panel" aria-label="Слайды презентации">
+    <nav class="slide-indicator-pill" aria-label="Слайды презентации">
       <button type="button" class="dot-btn active" onclick="goToSlide(0)" aria-label="Обложка"></button>
       <button type="button" class="dot-btn" onclick="goToSlide(1)" aria-label="Подарки для Dream Team"></button>
       <button type="button" class="dot-btn" onclick="goToSlide(2)" aria-label="Grace 5K"></button>
