@@ -873,7 +873,7 @@
     }
     #slide-0 .direction-link:hover { background: var(--cover-accent-bright); }
     #slide-0 .direction-link:focus-visible,
-    #slide-0 .hero-next:focus-visible { outline-color: var(--cover-accent-outline); }
+    body:has(#slide-0.active) #btnNext:focus-visible { outline-color: var(--cover-accent-outline); }
 
     body:has(.dt-paper.active, .dt-collection.active) .dot-btn::before { background: #79676d; }
     body:has(.dt-paper.active, .dt-collection.active) .dot-btn.active::before { background: #332028; }
@@ -881,14 +881,17 @@
     body:has(#slide-0.active) .counter-label { color: #f0e5d1; }
     body:has(#slide-0.active) .dot-btn::before { background: #f0e5d16e; }
     body:has(#slide-0.active) .dot-btn.active::before { background: #f0e5d1; }
-    body:has(#slide-0.active) .bottom-nav { display: none; }
-    #slide-0 .hero-next {
-      justify-self: end;
-      margin-top: 16px;
-      background: var(--cover-accent-bright);
+    body:has(#slide-0.active) #btnNext {
+      background: transparent;
       color: #f0e5d1;
-      border-color: var(--cover-accent-outline);
+      border: 0;
+      border-radius: 0;
       box-shadow: none;
+    }
+
+    body:has(#slide-0.active) #btnNext span {
+      text-decoration: underline;
+      text-underline-offset: .3em;
     }
 
     @media (max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -978,9 +981,6 @@
           <li class="direction-card">Для переговорных</li>
           <li class="direction-card">Мерч Club First</li>
         </ul>
-        <button type="button" class="nav-btn next hero-next" onclick="nextSlide()">
-          Далее <span aria-hidden="true">→</span>
-        </button>
       </div>
     </section>
 
