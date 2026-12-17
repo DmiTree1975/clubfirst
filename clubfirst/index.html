@@ -943,8 +943,12 @@
       #slide-0 .hero-title { font-size: clamp(30px, min(6vw, 11vh), 54px); }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 760px) {
+      .top-bar { justify-content: center; }
       body:has(#slide-0.active) .top-bar { top: 50px; }
+    }
+
+    @media (max-width: 520px) {
       body:has(#slide-0.active) .slide-indicator-pill { padding-inline: 5px 8px; }
       body:has(#slide-0.active) .dot-btn { width: 16px; }
       body:has(#slide-0.active) .counter-label { margin-left: 2px; }
