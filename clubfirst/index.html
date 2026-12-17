@@ -945,6 +945,11 @@
 
     @media (max-width: 760px) {
       .top-bar { justify-content: center; }
+      #slide-0 .hero-logos { justify-self: center; }
+      #slide-0 .hero-logos::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
       body:has(#slide-0.active) .top-bar { top: 50px; }
     }
 
