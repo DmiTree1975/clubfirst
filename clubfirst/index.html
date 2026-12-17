@@ -724,8 +724,9 @@
     /* Предметная обложка Club First */
     #slide-0,
     body:has(#slide-0.active) {
-      --cover-accent: #853924;
-      --cover-accent-border: #b46a52;
+      --cover-accent: #6f0809;
+      --cover-accent-bright: #c01c15;
+      --cover-accent-outline: #ff7461;
     }
 
     #slide-0 {
@@ -865,7 +866,11 @@
       backdrop-filter: none;
     }
 
-    #slide-0 .direction-link { padding-right: 43px; }
+    #slide-0 .direction-link {
+      padding-right: 43px;
+      background: linear-gradient(110deg, #a81210 0%, var(--cover-accent-bright) 72%);
+      font-weight: 650;
+    }
     #slide-0 .direction-link::after {
       display: grid;
       place-items: center;
@@ -878,9 +883,9 @@
       background: var(--cover-accent);
       color: var(--text-primary);
     }
-    #slide-0 .direction-link:hover { background: rgb(240 229 209 / 10%); }
+    #slide-0 .direction-link:hover { background: var(--cover-accent-bright); }
     #slide-0 .direction-link:focus-visible,
-    body:has(#slide-0.active) .nav-btn:focus-visible { outline-color: var(--cover-accent-border); }
+    body:has(#slide-0.active) .nav-btn:focus-visible { outline-color: var(--cover-accent-outline); }
 
     body:has(#slide-0.active) .slide-indicator-pill {
       background: rgb(16 15 16 / 63%);
@@ -890,9 +895,9 @@
     body:has(#slide-0.active) .dot-btn::before { background: #f0e5d16e; }
     body:has(#slide-0.active) .dot-btn.active::before { background: #f0e5d1; }
     body:has(#slide-0.active) .nav-btn.next {
-      background: var(--cover-accent);
+      background: var(--cover-accent-bright);
       color: #f0e5d1;
-      border-color: var(--cover-accent-border);
+      border-color: var(--cover-accent-outline);
       box-shadow: none;
     }
 
