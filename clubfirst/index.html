@@ -646,7 +646,6 @@
     }
     .stage { overflow:clip; }
     .direction-link { width:100%; height:100%; font-family:inherit; cursor:pointer; position:relative; padding-inline:28px; }
-    .direction-link::after { content:"↗"; position:absolute; right:12px; color:#ffcbd0; font-weight:400; }
     .direction-link:hover { border-color:#ffaaba; background:#582c39; }
     .dt { background:#21151b; color:#faf2e9; }
     .dt-frame,.dt-catalog { flex:none; width:min(100%,1360px); margin:auto; }
@@ -723,7 +722,6 @@
     /* Предметная обложка Club First */
     #slide-0,
     body:has(#slide-0.active) {
-      --cover-accent: #6f0809;
       --cover-accent-bright: #c01c15;
       --cover-accent-outline: #ff7461;
     }
@@ -873,21 +871,7 @@
     }
 
     #slide-0 .direction-link {
-      padding-right: 43px;
       background: linear-gradient(110deg, #a81210 0%, var(--cover-accent-bright) 72%);
-      font-weight: 650;
-    }
-    #slide-0 .direction-link::after {
-      display: grid;
-      place-items: center;
-      top: 50%;
-      right: 12px;
-      width: 24px;
-      height: 24px;
-      transform: translateY(-50%);
-      border-radius: 2px;
-      background: var(--cover-accent);
-      color: var(--text-primary);
     }
     #slide-0 .direction-link:hover { background: var(--cover-accent-bright); }
     #slide-0 .direction-link:focus-visible,
@@ -991,10 +975,10 @@
         </div>
 
         <ul class="directions-grid">
-          <li><a class="direction-card direction-link" style="text-decoration:none" href="#dream-team">Подарки для Dream Team</a></li>
-          <li class="direction-card">Подарки спикерам</li>
-          <li class="direction-card">Оснащение переговорных</li>
-          <li class="direction-card">Продажи мерча Club First</li>
+          <li><a class="direction-card direction-link" style="text-decoration:none" href="#dream-team">Dream Team</a></li>
+          <li class="direction-card">Спикерам</li>
+          <li class="direction-card">Для переговорных</li>
+          <li class="direction-card">Мерч Club First</li>
         </ul>
         <button type="button" class="nav-btn next hero-next" onclick="nextSlide()">
           Далее <span aria-hidden="true">→</span>
