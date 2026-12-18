@@ -90,6 +90,7 @@
       place-items: center;
       width: 26px;
       height: 36px;
+      padding: 0;
       border: 0;
       border-radius: 9px;
       background: transparent;
@@ -637,7 +638,7 @@
     .dt-frame,.dt-catalog { flex:none; width:min(100%,1360px); margin:auto; }
     .dt-frame { display:grid; grid-template-columns:1fr .95fr; align-items:center; gap:clamp(22px,6vw,112px); }
     .dt figure,.dt dl,.dt dd { margin:0; }
-    .dt h2,.pilot-heading { font:normal clamp(48px,min(6.6vw,10vh),112px)/.99 Georgia,'Times New Roman',serif; letter-spacing:-.055em; margin:0; }
+    .dt h2 { font:normal clamp(48px,min(6.6vw,10vh),112px)/.99 Georgia,'Times New Roman',serif; letter-spacing:-.055em; margin:0; }
     .dt em { font-weight:normal; }
     .dt-label { font-size:clamp(11px,1vw,14px); font-weight:650; letter-spacing:.15em; text-transform:uppercase; margin-bottom:clamp(17px,3.8vh,44px); }
     .dt p,.pilot-intro p { font-size:clamp(16px,1.35vw,22px); line-height:1.48; max-width:42ch; margin:clamp(16px,3vh,32px) 0 0; }
@@ -672,7 +673,7 @@
     @media(max-width:720px) {
       .dt-frame,.pilot-layout { grid-template-columns:1fr; gap:22px; }
       .dt-frame,.dt-catalog,.pilot-layout { max-width:520px; }
-      .dt h2,.pilot-heading { font-size:clamp(40px,10.5vw,66px); }
+      .dt h2 { font-size:clamp(40px,10.5vw,66px); }
       .dt-frame h2 br { display:none; }
       .dt-frame h2 br::after { content:" "; }
       .dt-package img { max-height:36vh; }
@@ -689,12 +690,12 @@
 
     /* Предметная обложка Club First */
     #slide-0,
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) {
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) {
       --cover-accent-bright: #c01c15;
       --cover-accent-outline: #ff7461;
     }
 
-    :is(#slide-0, #dream-team, #dream-options, #dream-certificate) {
+    :is(#slide-0, #dream-team, #dream-options, #dream-certificate, #slide-2) {
       --text-primary: #f0e5d1;
       --cover-rule: rgb(240 229 209 / 24%);
       --cover-inset: clamp(24px, 8.5vw, 155px);
@@ -767,7 +768,7 @@
     }
 
     #slide-0 .hero-logos,
-    :is(#dream-team, #dream-options, #dream-certificate) .dream-section-title {
+    :is(#dream-team, #dream-options, #dream-certificate, #slide-2) .dream-section-title {
       position: relative;
       grid-row: 1;
       --cover-logo-height: clamp(15px, 1.4vw, 21px);
@@ -782,7 +783,7 @@
     }
 
     #slide-0 .hero-logos::before,
-    :is(#dream-team, #dream-options, #dream-certificate) .dream-section-title::before {
+    :is(#dream-team, #dream-options, #dream-certificate, #slide-2) .dream-section-title::before {
       content: "";
       position: absolute;
       height: 1px;
@@ -810,7 +811,8 @@
     #slide-0 .hero-title,
     #dream-team h2,
     #dream-options h2,
-    #dream-certificate h2 {
+    #dream-certificate h2,
+    #slide-2 .pilot-heading {
       font-family: inherit;
       font-size: clamp(43px, 6.25vw, 112px);
       font-weight: 300;
@@ -857,12 +859,12 @@
     }
     #slide-0 .direction-link:hover { background: var(--cover-accent-bright); filter: brightness(1.08); }
     #slide-0 .direction-link:focus-visible,
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) :is(#btnPrev, #btnNext):focus-visible { outline-color: var(--cover-accent-outline); }
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) :is(#btnPrev, #btnNext):focus-visible { outline-color: var(--cover-accent-outline); }
 
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) .counter-label { color: #f0e5d1; }
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) .dot-btn::before { background: #f0e5d16e; }
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) .dot-btn.active::before { background: #f0e5d1; }
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) :is(#btnPrev, #btnNext) {
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) .counter-label { color: #f0e5d1; }
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) .dot-btn::before { background: #f0e5d16e; }
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) .dot-btn.active::before { background: #f0e5d1; }
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) :is(#btnPrev, #btnNext) {
       position: relative;
       bottom: 10px;
       background: transparent;
@@ -874,7 +876,7 @@
       -webkit-backdrop-filter: none;
     }
 
-    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) :is(#btnPrev, #btnNext) span {
+    body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) :is(#btnPrev, #btnNext) span {
       text-decoration: underline;
       text-underline-offset: .3em;
     }
@@ -885,7 +887,7 @@
     body:has(#dream-options.active) .dot-btn.active::before { background: #35232b; }
 
     @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-      :is(#slide-0, #dream-team, #dream-options, #dream-certificate) {
+      :is(#slide-0, #dream-team, #dream-options, #dream-certificate, #slide-2) {
         --cover-inset: clamp(17px, 5vw, 34px);
       }
       #slide-0 .hero-wrap::before { display: none; }
@@ -893,7 +895,8 @@
       #slide-0 .hero-title,
       #dream-team h2,
       #dream-options h2,
-      #dream-certificate h2 { font-size: clamp(38px, 9.9vw, 72px); }
+      #dream-certificate h2,
+      #slide-2 .pilot-heading { font-size: clamp(38px, 9.9vw, 72px); }
       #slide-0 .hero-image {
         --cover-position-x: 86%;
         --cover-position-y: 0%;
@@ -918,7 +921,8 @@
       #slide-0 .hero-title,
       #dream-team h2,
       #dream-options h2,
-      #dream-certificate h2 { font-size: clamp(30px, min(6vw, 11vh), 54px); }
+      #dream-certificate h2,
+      #slide-2 .pilot-heading { font-size: clamp(30px, min(6vw, 11vh), 54px); }
     }
 
     @media (max-width: 760px) {
@@ -928,13 +932,13 @@
         left: 50%;
         transform: translateX(-50%);
       }
-      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active) .top-bar { top: 50px; }
+      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-2.active) .top-bar { top: 50px; }
     }
 
     @media (max-width: 520px) {
-      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) .slide-indicator-pill { padding-inline: 6px 9px; }
-      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) .dot-btn { width: 16px; }
-      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active) .counter-label { margin-left: 2px; }
+      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) .slide-indicator-pill { padding-inline: 6px 9px; }
+      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) .dot-btn { width: 16px; }
+      body:has(#slide-0.active, #dream-team.active, #dream-options.active, #dream-certificate.active, #slide-1.active, #slide-2.active) .counter-label { margin-left: 2px; }
     }
     #dream-team {
       padding: 0;
@@ -981,7 +985,7 @@
       padding: 0 var(--cover-inset) max(68px, env(safe-area-inset-bottom));
     }
 
-    :is(#dream-team, #dream-options, #dream-certificate) .dream-section-title {
+    :is(#dream-team, #dream-options, #dream-certificate, #slide-2) .dream-section-title {
       display: flex;
       align-items: center;
       font-size: clamp(14px, 1.4vw, 21px);
@@ -1068,8 +1072,8 @@
     }
 
     @media (max-width: 760px) {
-      :is(#dream-team, #dream-options, #dream-certificate) .dream-section-title { justify-self: center; }
-      :is(#dream-team, #dream-options, #dream-certificate) .dream-section-title::before {
+      :is(#dream-team, #dream-options, #dream-certificate, #slide-2) .dream-section-title { justify-self: center; }
+      :is(#dream-team, #dream-options, #dream-certificate, #slide-2) .dream-section-title::before {
         left: 50%;
         transform: translateX(-50%);
       }
@@ -1289,6 +1293,73 @@
       #slide-1 .spec-desc, #slide-1 .spec-list { display: none; }
       #slide-1 .spec-title { font-size: 14px; }
     }
+
+    #slide-2 {
+      padding: 0;
+    }
+
+    #slide-2 .pilot-wrap {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      flex: 0 0 auto;
+      width: 100%;
+      height: 100%;
+      padding: 0 var(--cover-inset) max(68px, env(safe-area-inset-bottom));
+    }
+
+    #slide-2 .pilot-scroll {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    #slide-2 .pilot-layout {
+      width: 100%;
+      max-width: 1360px;
+    }
+
+    #slide-2 .pilot-heading {
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    #slide-2 .pilot-intro > p { line-height: 1.4; }
+
+    #slide-2 .pilot-form label { font-weight: 400; }
+
+    #slide-2 .pilot-form .cta-action-btn { font-weight: 600; }
+
+    body:has(#slide-2.active) #btnNext:disabled { visibility: hidden; }
+
+    @media (max-width: 1000px) and (orientation: portrait) {
+      #slide-2 .pilot-layout {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      #slide-2 .pilot-wrap { row-gap: 42px; }
+      #slide-2 .pilot-layout { gap: 18px; max-width: 520px; }
+      #slide-2 .pilot-intro > p { margin-top: 12px; }
+      #slide-2 .pilot-intro details { margin-top: 12px; }
+      #slide-2 .pilot-form { padding: 16px; }
+      #slide-2 .pilot-form label { margin-bottom: 10px; }
+      #slide-2 .pilot-form :is(input,textarea,select) { padding: 8px 10px; }
+    }
+
+    @media (max-height: 480px) and (orientation: landscape) {
+      #slide-2 .pilot-wrap { padding-bottom: 68px; }
+      #slide-2 .pilot-layout { gap: 18px; }
+      #slide-2 .pilot-intro > p { font-size: 15px; margin-top: 10px; }
+      #slide-2 .pilot-form { padding: 14px; }
+      #slide-2 .pilot-form label { margin-bottom: 8px; }
+      #slide-2 .pilot-form :is(input,textarea,select) { padding: 7px 9px; }
+    }
   </style>
 </head>
 <body>
@@ -1448,29 +1519,32 @@
 
     <!-- ==================== СЛАЙД 3: ПЕРСОНАЛИЗАЦИЯ И ЗАПУСК ==================== -->
     <section id="slide-2" class="slide">
-      <div class="pilot-layout">
-        <div class="pilot-intro">
-          <div class="dt-label">Персонализация и запуск серии</div>
-          <h2 class="pilot-heading">Пилотный<br> образец</h2>
-          <p>Выберите изделие и оставьте контакт. На образце можно оценить размер знака Club First, цвет и упаковку до заказа партии.</p>
-          <details><summary>Что согласуем перед изготовлением</summary><p>Модель и совместимость, технологию и место нанесения, состав коробки, тираж и сроки. Для подарка Dream Team также подберём номинал физического сертификата.</p></details>
+      <div class="pilot-wrap">
+        <p class="dream-section-title">Персонализация и запуск серии</p>
+        <div class="pilot-scroll">
+          <div class="pilot-layout">
+            <div class="pilot-intro">
+              <h2 class="pilot-heading">Пилотный<br> образец</h2>
+              <p>Выберите изделие и оставьте контакт. На образце можно оценить размер знака Club First, цвет и упаковку до заказа партии.</p>
+              <details><summary>Что согласуем перед изготовлением</summary><p>Модель и совместимость, технологию и место нанесения, состав коробки, тираж и сроки. Для подарка Dream Team также подберём номинал физического сертификата.</p></details>
+            </div>
+            <form class="pilot-form" id="pilot-form">
+              <label>Изделие для образца
+                <select name="product">
+                  <option>Док-станция 3-в-1 Club First Edition</option><option>Grace 5K Burgundy</option>
+                  <option>Duo Burgundy</option><option>Geotag Magnetic Burgundy</option><option>Чехол Burgundy для iPhone 18 Pro</option><option>Набор для Dream Team</option>
+                </select>
+              </label>
+              <label>Как к вам обращаться · по желанию<input name="name" autocomplete="name" maxlength="120"></label>
+              <label>Телефон или Telegram<input name="contact" required maxlength="60" placeholder="+7… или @username" aria-describedby="pilot-status"></label>
+              <label>Пожелания к образцу · по желанию<textarea name="brief" rows="2" maxlength="800" placeholder="Например, монограмма CF на корпусе"></textarea></label>
+              <label class="trap" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+              <button type="submit" class="cta-action-btn">Заказать пилотный образец</button>
+              <p class="pilot-status" id="pilot-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
-        <form class="pilot-form" id="pilot-form">
-          <label>Изделие для образца
-            <select name="product">
-              <option>Док-станция 3-в-1 Club First Edition</option><option>Grace 5K Burgundy</option>
-              <option>Duo Burgundy</option><option>Geotag Magnetic Burgundy</option><option>Чехол Burgundy для iPhone 18 Pro</option><option>Набор для Dream Team</option>
-            </select>
-          </label>
-          <label>Как к вам обращаться · по желанию<input name="name" autocomplete="name" maxlength="120"></label>
-          <label>Телефон или Telegram<input name="contact" required maxlength="60" placeholder="+7… или @username" aria-describedby="pilot-status"></label>
-          <label>Пожелания к образцу · по желанию<textarea name="brief" rows="2" maxlength="800" placeholder="Например, монограмма CF на корпусе"></textarea></label>
-          <label class="trap" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="cta-action-btn">Заказать пилотный образец</button>
-          <p class="pilot-status" id="pilot-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
-
     </section>
 
   </main>
